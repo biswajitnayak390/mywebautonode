@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { track } from "@vercel/analytics";
+import { matchAssistantTopic, type Topic } from "@/lib/assistant-intent.mjs";
 import LeadForm, { type LeadFormSource } from "@/components/LeadForm";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 
@@ -49,6 +51,41 @@ const replies = {
     text: "Tell us what you need to build, which platform you use, and any target launch date. We can discuss scope and pricing with that information.",
     links: [{ href: "/contact", label: "Open the project enquiry form" }],
   },
+  pricing: {
+    text: "Pricing depends on the number of sites, languages, distinct components, integrations and launch requirements. We do not publish a fixed migration price. Share your current platform and scope for an initial discussion.",
+    links: [
+      { href: "/blog/sitecore-xm-cloud-migration-estimate", label: "How migration estimates are prepared" },
+      { href: "/sitecore-migration-review", label: "Request a free migration review" },
+    ],
+  },
+  timeline: {
+    text: "A reliable timeline starts with discovery and a representative publishing pilot. Component complexity, integration approvals, editorial testing and cutover dependencies determine the schedule.",
+    links: [
+      { href: "/blog/sitecore-xm-cloud-migration-checklist", label: "Review the migration checklist" },
+      { href: "/sitecore-migration-pilot", label: "Explore a sample migration pilot" },
+    ],
+  },
+  mvc: {
+    text: "For MVC to Next.js modernization, start by mapping one rendering, its fields, placeholders and backend dependencies. Validate editor preview, publishing and the public page before expanding the migration.",
+    links: [
+      { href: "/blog/sitecore-mvc-to-nextjs-migration", label: "Read the component migration guide" },
+      { href: "/sitecore-development", label: "Explore Sitecore development" },
+    ],
+  },
+  publishing: {
+    text: "If a Sitecore page works in preview but fails publicly, compare the site name, route, language, published delivery response and frontend cache. The troubleshooting guide explains the checks in order.",
+    links: [
+      { href: "/blog/sitecore-nextjs-published-page-404", label: "Troubleshoot published pages" },
+      { href: "/sitecore-development", label: "Discuss Sitecore support" },
+    ],
+  },
+  about: {
+    text: "AutonodeAI is an independent web engineering practice focused on Sitecore migration, headless CMS and AI integrations. A free initial review is a starting conversation, not a full architecture audit or fixed-price estimate.",
+    links: [
+      { href: "/about", label: "About AutonodeAI" },
+      { href: "/services", label: "Explore services" },
+    ],
+  },
   other: {
     text: "I can help you find information about Sitecore, headless CMS, website reviews, and chatbots. For a specific question about your project, reach AutonodeAI through the enquiry form.",
     links: [
@@ -56,9 +93,8 @@ const replies = {
       { href: "/contact", label: "Open the project enquiry form" },
     ],
   },
-} satisfies Record<string, Reply>;
+} satisfies Record<Topic, Reply>;
 
-type Topic = keyof typeof replies;
 type ChatFormSource = Extract<LeadFormSource, `chatbot-${string}`>;
 
 const enquiryForms = {
@@ -79,16 +115,6 @@ const shortcuts: { topic: Topic; label: string }[] = [
   { topic: "project", label: "Discuss a project" },
 ];
 
-function matchTopic(question: string): Topic {
-  const aboutSitecore = /\b(?:sitecore|jss|sxa|experience edge)\b/i.test(question);
-  if (/\b(?:sitecoreai|xm cloud)\b/i.test(question) || (aboutSitecore && /\bmigrat/i.test(question))) return "migration";
-  if (aboutSitecore) return "sitecore";
-  if (/\b(?:chatbots?|chat assistants?)\b/i.test(question)) return "chatbot";
-  if (/\b(?:headless|next[. ]?js|contentful|strapi|wordpress)\b/i.test(question)) return "headless";
-  if (/\b(?:review|seo|performance|speed|accessibility)\b/i.test(question)) return "website";
-  if (/\b(?:project|pricing|price|cost|quote|contact|enquir(?:e|y))\b/i.test(question)) return "project";
-  return "other";
-}
 
 export default function SimpleChatBot({ request }: { request: ChatOpenRequest }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -97,9 +123,13 @@ export default function SimpleChatBot({ request }: { request: ChatOpenRequest })
   const [enquiry, setEnquiry] = useState<EnquiryForm | null>(null);
   const enquiryHeading = useRef<HTMLHeadingElement>(null);
   const latestTopic = history[history.length - 1]?.topic;
-  const nextEnquiry = latestTopic === "migration" || latestTopic === "website"
-    ? enquiryForms[latestTopic]
-    : enquiryForms.project;
+  const migrationContext = history.some(exchange => ["migration", "mvc"].includes(exchange.topic));
+  const nextEnquiry = latestTopic === "website"
+    ? enquiryForms.website
+    : latestTopic === "migration" || latestTopic === "mvc" ||
+      ((latestTopic === "pricing" || latestTopic === "timeline") && migrationContext)
+      ? enquiryForms.migration
+      : enquiryForms.project;
   const dock = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -167,6 +197,7 @@ export default function SimpleChatBot({ request }: { request: ChatOpenRequest })
   }
 
   function ask(text: string, topic: Topic) {
+    try { track("assistant_topic", { topic }); } catch { /* optional analytics */ }
     const exchange: Exchange = { id: nextId.current++, question: text, topic };
     setHistory(previous => [...previous.slice(-7), exchange]);
     setQuestion("");
@@ -175,7 +206,7 @@ export default function SimpleChatBot({ request }: { request: ChatOpenRequest })
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const text = question.trim();
-    if (text) ask(text, matchTopic(text));
+    if (text) ask(text, matchAssistantTopic(text, latestTopic));
   }
 
   return (
@@ -259,7 +290,7 @@ export default function SimpleChatBot({ request }: { request: ChatOpenRequest })
               </section>
             ) : (
               <>
-                <p className="autonode-chat-bubble bot">What can I help you find?</p>
+                <p className="autonode-chat-bubble bot">I’m a guided website assistant. Ask about services, migration cost, project timelines or publishing issues. Please don’t share credentials or confidential details.</p>
                 <div className="autonode-chat-actions" aria-label="Suggested topics" role="group">
                   {shortcuts.map(({ topic, label }) => (
                     <button type="button" className="autonode-chip" key={topic} onClick={() => ask(label, topic)}>
@@ -289,7 +320,10 @@ export default function SimpleChatBot({ request }: { request: ChatOpenRequest })
                     );
                   })}
                 </div>
-                <button type="button" className="autonode-chip" onClick={() => setEnquiry(nextEnquiry)}>
+                <button type="button" className="autonode-chip" onClick={() => {
+                  try { track("assistant_enquiry_opened", { source: nextEnquiry.source }); } catch { /* optional analytics */ }
+                  setEnquiry(nextEnquiry);
+                }}>
                   {nextEnquiry.title}
                 </button>
               </>
