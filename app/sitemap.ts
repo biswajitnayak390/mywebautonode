@@ -2,7 +2,10 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
 const pages: { path: string; lastModified?: string }[] = [
-  { path: "/", lastModified: "2026-11-15" },
+  { path: "/blog/sitecore-experience-edge-cache-revalidation", lastModified: "2026-12-08" },
+  { path: "/blog/nextjs-seo-audit-rendering-indexing", lastModified: "2026-12-08" },
+  { path: "/blog/rag-chatbot-website-implementation", lastModified: "2026-12-08" },
+  { path: "/", lastModified: "2026-12-08" },
   { path: "/services", lastModified: "2026-11-15" },
   { path: "/technologies", lastModified: "2026-11-15" },
   { path: "/about", lastModified: "2026-11-15" },
