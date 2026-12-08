@@ -66,6 +66,10 @@ export default function SitecoreDevelopmentPage() {
           <li><Link href="/sitecore-xm-cloud-development">Explore SitecoreAI and XM Cloud migration services</Link></li>
         </ul>
       </section>
+      <section className="mt-5">
+        <h2 className="h3 mb-3">Keep your published content fresh</h2>
+        <p className="section-copy">Use the <Link href="/blog/sitecore-experience-edge-cache-revalidation">Experience Edge and Next.js cache revalidation guide</Link> to distinguish publishing failures from stale frontend responses.</p>
+      </section>
     </ServicePage>
   );
 }
