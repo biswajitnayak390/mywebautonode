@@ -59,7 +59,7 @@ const replies = {
 
 type Topic = keyof typeof replies;
 type Exchange = { id: number; question: string; topic: Topic };
-type OpenDetails = { origin?: HTMLElement; topic?: "website" };
+export type ChatOpenRequest = { origin?: HTMLElement; topic?: "website" };
 
 const shortcuts: { topic: Topic; label: string }[] = [
   { topic: "migration", label: "Sitecore migration" },
@@ -80,7 +80,7 @@ function matchTopic(question: string): Topic {
   return "other";
 }
 
-export default function SimpleChatBot() {
+export default function SimpleChatBot({ request }: { request: ChatOpenRequest }) {
   const [isOpen, setIsOpen] = useState(false);
   const [question, setQuestion] = useState("");
   const [history, setHistory] = useState<Exchange[]>([]);
@@ -91,23 +91,23 @@ export default function SimpleChatBot() {
   const restoreFocus = useRef<HTMLElement | null>(null);
   const nextId = useRef(0);
 
+  const handledRequest = useRef<ChatOpenRequest | null>(null);
+
   useEffect(() => {
-    function openFromNavigation(event: Event) {
-      const details = (event as CustomEvent<OpenDetails>).detail;
-      restoreFocus.current = details?.origin ?? trigger.current;
-      if (details?.topic === "website") {
-        const exchange: Exchange = {
-          id: nextId.current++,
-          question: "I’d like a website review.",
-          topic: "website",
-        };
-        setHistory(previous => [...previous.slice(-7), exchange]);
-      }
-      setIsOpen(true);
+    // Also prevents duplicate initial exchanges in React Strict Mode.
+    if (handledRequest.current === request) return;
+    handledRequest.current = request;
+    restoreFocus.current = request.origin ?? trigger.current;
+    if (request.topic === "website") {
+      const exchange: Exchange = {
+        id: nextId.current++,
+        question: "I’d like a website review.",
+        topic: "website",
+      };
+      setHistory(previous => [...previous.slice(-7), exchange]);
     }
-    window.addEventListener("open-chatbot", openFromNavigation);
-    return () => window.removeEventListener("open-chatbot", openFromNavigation);
-  }, []);
+    setIsOpen(true);
+  }, [request]);
 
   useEffect(() => {
     if (!isOpen) return;

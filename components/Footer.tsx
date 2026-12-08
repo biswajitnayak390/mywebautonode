@@ -16,30 +16,30 @@ export default function Footer() {
             <p className="footer-copy mb-3">
               Independent web engineering for Sitecore migrations, headless CMS, and AI integrations.
             </p>
-            <Link href="/sitecore-migration-review" className="footer-link">Request a Sitecore migration review</Link>
+            <Link prefetch={false} href="/sitecore-migration-review" className="footer-link">Request a Sitecore migration review</Link>
           </div>
           <div className="col-lg-2 col-md-4">
             <h3 className="footer-heading">Company</h3>
             <div className="d-grid gap-2 small">
-              <Link href="/about" className="footer-link">About</Link>
-              <Link href="/services" className="footer-link">Services</Link>
-              <Link href="/contact" className="footer-link">Contact</Link>
+              <Link prefetch={false} href="/about" className="footer-link">About</Link>
+              <Link prefetch={false} href="/services" className="footer-link">Services</Link>
+              <Link prefetch={false} href="/contact" className="footer-link">Contact</Link>
             </div>
           </div>
           <div className="col-lg-2 col-md-4">
             <h3 className="footer-heading">Platforms</h3>
             <div className="d-grid gap-2 small">
-              <Link href="/sitecore-development" className="footer-link">Sitecore</Link>
-              <Link href="/technologies" className="footer-link">WordPress</Link>
-              <Link href="/technologies" className="footer-link">Contentful</Link>
+              <Link prefetch={false} href="/sitecore-development" className="footer-link">Sitecore</Link>
+              <Link prefetch={false} href="/technologies" className="footer-link">WordPress</Link>
+              <Link prefetch={false} href="/technologies" className="footer-link">Contentful</Link>
             </div>
           </div>
           <div className="col-lg-3 col-md-4">
             <h3 className="footer-heading">Capabilities</h3>
             <div className="d-grid gap-2 small">
-              <Link href="/headless-cms-development" className="footer-link">Headless CMS development</Link>
-              <Link href="/sitecore-xm-cloud-development" className="footer-link">Sitecore XM Cloud migration</Link>
-              <Link href="/ai-chatbot-development" className="footer-link">AI chatbot integration</Link>
+              <Link prefetch={false} href="/headless-cms-development" className="footer-link">Headless CMS development</Link>
+              <Link prefetch={false} href="/sitecore-xm-cloud-development" className="footer-link">Sitecore XM Cloud migration</Link>
+              <Link prefetch={false} href="/ai-chatbot-development" className="footer-link">AI chatbot integration</Link>
             </div>
           </div>
         </div>
