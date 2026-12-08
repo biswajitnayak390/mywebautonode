@@ -26,7 +26,7 @@ const pages: { path: string; lastModified?: string }[] = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return pages.map(({ path, lastModified }) => ({
-    url: path === "/" ? SITE_URL : new URL(path, SITE_URL).href,
+    url: new URL(path, SITE_URL).href,
     lastModified,
   }));
 }
