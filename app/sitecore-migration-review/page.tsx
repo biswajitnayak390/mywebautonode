@@ -38,6 +38,14 @@ export default function SitecoreMigrationReviewPage() {
               <li>What to check in your templates, integrations, and publishing workflow.</li>
               <li>Which redirects and language URLs to plan for before launch.</li>
             </ul>
+            <h2 className="h5 mb-3">Prepare for your readiness assessment</h2>
+            <p className="section-copy mb-3">
+              Include the current Sitecore version, approximate number of sites
+              and languages, MVC or headless frontend, and one business-critical
+              integration. The free initial review is a starting conversation,
+              not a complete architecture audit or fixed-price estimate.
+              Please do not submit credentials, private content or database exports.
+            </p>
             <p className="mb-0">
               Compare the{" "}
               <Link href="/blog/sitecore-xp-upgrade-vs-sitecoreai-migration">
