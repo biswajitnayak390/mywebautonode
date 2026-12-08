@@ -53,11 +53,11 @@ const replies = {
   },
   estimate: {
     text: "Pricing depends on the current platform, number of distinct components, sites, languages and integrations. We can discuss scope after a short review; this assistant cannot provide a fixed quote. Share the platform and a representative page or feature.",
-    links: [{ href: "/contact", label: "Discuss project pricing" }],
+    links: [{ href: "/contact", label: "Discuss project pricing" }, { href: "/blog/sitecore-xm-cloud-migration-estimate", label: "Read the migration estimation guide" }],
   },
   timeline: {
     text: "Delivery time depends on the scope, access to environments, editorial testing and integration approvals. A small pilot can help establish a realistic estimate. Tell us your target launch date and the dependencies that must keep working.",
-    links: [{ href: "/contact", label: "Discuss your target launch" }],
+    links: [{ href: "/contact", label: "Discuss your target launch" }, { href: "/sitecore-migration-pilot", label: "Explore a migration pilot" }],
   },
   publishing: {
     text: "If a published Sitecore page returns 404 or stale content, compare the site name, language, published route and layout response against the public Next.js route. Check cache revalidation after verifying the delivery response. Never share preview secrets or API credentials here.",
@@ -71,6 +71,13 @@ const replies = {
     links: [
       { href: "/blog/sitecore-mvc-to-nextjs-migration", label: "Read the MVC to Next.js migration guide" },
       { href: "/sitecore-migration-review", label: "Request a migration review" },
+    ],
+  },
+  about: {
+    text: "AutonodeAI is an independent web engineering practice focused on Sitecore migrations, headless CMS and AI integrations. A free initial review is a starting conversation, not a full architecture audit or fixed-price estimate.",
+    links: [
+      { href: "/about", label: "About AutonodeAI" },
+      { href: "/services", label: "Explore services" },
     ],
   },
   other: {
@@ -279,7 +286,7 @@ export default function SimpleChatBot({ request }: { request: ChatOpenRequest })
               </section>
             ) : (
               <>
-                <p className="autonode-chat-bubble bot">I’m a guided website assistant. Ask about Sitecore, migrations, publishing issues, pricing or project timelines. For a tailored answer, send an enquiry.</p>
+                <p className="autonode-chat-bubble bot">I’m a guided website assistant. Ask about Sitecore, migrations, publishing issues, pricing or project timelines. For a tailored answer, send an enquiry. Please do not share credentials or confidential details.</p>
                 <div className="autonode-chat-actions" aria-label="Suggested topics" role="group">
                   {shortcuts.map(({ topic, label }) => (
                     <button type="button" className="autonode-chip" key={topic} onClick={() => ask(label, topic)}>

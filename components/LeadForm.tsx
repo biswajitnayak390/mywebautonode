@@ -10,9 +10,9 @@ export type LeadFormSource =
   | "chatbot-sitecore-migration"
   | "chatbot-website-review";
 
-type LeadFormProps = { source: LeadFormSource };
+type LeadFormProps = { source: LeadFormSource; initialMessage?: string };
 
-export default function LeadForm({ source }: LeadFormProps) {
+export default function LeadForm({ source, initialMessage = "" }: LeadFormProps) {
   const id = useId();
   const isReview = source === "sitecore-migration-review" || source === "chatbot-sitecore-migration";
   const isWebsiteReview = source === "chatbot-website-review";
@@ -129,6 +129,7 @@ export default function LeadForm({ source }: LeadFormProps) {
             className="form-control"
             id={`${id}-message`}
             name="message"
+            defaultValue={initialMessage.slice(0, 3000)}
             rows={3}
             maxLength={3000}
             placeholder={isReview ? "Your current Sitecore version and biggest migration question" : undefined}
