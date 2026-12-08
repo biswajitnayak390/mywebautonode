@@ -5,8 +5,8 @@ import { cardImageSizes, halfContainerImageSizes } from "@/lib/image-sizes";
 
 export const metadata = sitePageMetadata(
   "/",
-  "Sitecore XM Cloud Migration and Headless CMS",
-  "AutonodeAI helps teams migrate Sitecore XP or XM to XM Cloud, build headless Next.js sites, and improve publishing and launch SEO. Request a free migration review.",
+  "Sitecore Migration, Headless CMS and AI Consulting",
+  "Independent Sitecore XM Cloud migration, Next.js and AI consulting. Improve publishing, website SEO and customer engagement with a practical engineering plan.",
 );
 
 const websiteSchema = {
@@ -27,7 +27,7 @@ export default function Home() {
       />
       <main>
         {/* HERO */}
-        <section className="hero-section" style={{ paddingTop: 20 }}>
+        <section className="hero-section engagement-hero">
           <div className="container">
             <div className="row align-items-center g-5">
               <div className="col-lg-6">
@@ -36,13 +36,11 @@ export default function Home() {
                 </span>
 
                 <h1 className="hero-title">
-                  Plan your move to Sitecore XM Cloud
+                  Modernize your website with Sitecore, Next.js and AI
                 </h1>
 
                 <p className="hero-text mb-4">
-                  AutonodeAI helps teams move from Sitecore XP or XM to XM Cloud.
-                  Start with a free review of your current setup, migration risks,
-                  and what to check before you scope the project.
+                  Plan a Sitecore migration, improve your current CMS, or build a faster headless website. Start with a focused review of your business goals and technical risks.
                 </p>
 
                 <div className="d-flex flex-wrap gap-3">
@@ -58,31 +56,12 @@ export default function Home() {
                   </Link>
                 </div>
 
-                <div className="hero-trust-grid mt-5">
-                  <div className="trust-card">
-                    <strong>Enterprise-first delivery</strong>
-                    <span>
-                      Scalable website engineering for brands that need
-                      performance, governance, and growth.
-                    </span>
-                  </div>
-
-                  <div className="trust-card">
-                    <strong>CMS & DXP expertise</strong>
-                    <span>
-                      Sitecore, WordPress, Contentful, Strapi, and headless
-                      architecture tailored to your business goals.
-                    </span>
-                  </div>
-
-                  <div className="trust-card">
-                    <strong>AI-powered solutions</strong>
-                    <span>
-                      Intelligent search, chatbot experiences, and automation
-                      that improve engagement and operations.
-                    </span>
-                  </div>
+                <div className="engagement-proof mt-4">
+                  <span>Independent consulting</span>
+                  <span>Practical publishing pilots</span>
+                  <span>SEO-aware delivery</span>
                 </div>
+                <p className="small text-body-secondary mt-3 mb-0">Not planning a migration? <Link href="/contact" className="text-link">Discuss your website or AI project.</Link></p>
               </div>
 
               <div className="col-lg-6">
@@ -98,16 +77,42 @@ export default function Home() {
                   />
                   <div className="hero-floating-card">
                     <strong className="d-block mb-2">
-                      Build a stronger digital foundation
+                      Start with a practical pilot
                     </strong>
                     <span>
-                      From enterprise CMS implementation to AI-enhanced digital
-                      platforms, we create websites that look premium and
-                      perform at scale.
+                      See how we test published content, language URLs and redirects before a migration cutover.
                     </span>
+                    <Link href="/sitecore-migration-pilot" className="text-link d-block mt-2">Explore the pilot demo →</Link>
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="engagement-pathways" aria-labelledby="choose-path">
+          <div className="container">
+            <div className="mb-4">
+              <span className="eyebrow mb-2">Choose your next step</span>
+              <h2 id="choose-path" className="section-title">What are you trying to improve?</h2>
+              <p className="section-copy mb-0">Find a starting point based on your current challenge.</p>
+            </div>
+            <div className="row g-3">
+              {[
+                { n: "01", title: "Migrate Sitecore", description: "Assess XP or XM, estimate the scope and plan a publishing pilot.", href: "/sitecore-migration-review", action: "Get a readiness review" },
+                { n: "02", title: "Fix a website issue", description: "Investigate slow pages, publishing problems and search visibility.", href: "/contact", action: "Request a website review" },
+                { n: "03", title: "Build a headless frontend", description: "Connect Next.js to a CMS with an editor-friendly workflow.", href: "/headless-cms-development", action: "Explore headless services" },
+                { n: "04", title: "Engage customers with AI", description: "Plan a grounded assistant with a clear enquiry handoff.", href: "/ai-chatbot-development", action: "Explore AI services" },
+              ].map(item => (
+                <div className="col-md-6 col-xl-3" key={item.n}>
+                  <article className="engagement-path h-100">
+                    <span className="path-number" aria-hidden="true">{item.n}</span>
+                    <h3 className="h5 mt-3">{item.title}</h3>
+                    <p>{item.description}</p>
+                    <Link href={item.href} className="stretched-link fw-semibold">{item.action} →</Link>
+                  </article>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -242,14 +247,11 @@ export default function Home() {
                 <span className="eyebrow mb-3">Why AutonodeAI</span>
 
                 <h2 className="section-title">
-                  Build a digital presence that looks premium and performs like
-                  an enterprise brand
+                  Know what you are building before committing to a full project
                 </h2>
 
                 <p className="section-copy">
-                  We focus on design quality, technical scalability, SEO
-                  foundations, and platform flexibility so your business can
-                  compete with modern technology brands and service companies.
+                  Start with a representative workflow and agree on the checks your team can repeat. We focus on the editorial experience, published website and integrations that matter to your visitors.
                 </p>
 
                 <ul className="feature-list mt-4">
@@ -295,100 +297,31 @@ export default function Home() {
             </div>
           </div>
         </section>
-        {/* BLOG / INSIGHTS */}
-        <section className="section-pad section-soft">
+        <section className="section-pad section-soft" aria-labelledby="home-insights">
           <div className="container">
-            <div className="text-center mb-5">
-              <span className="eyebrow mb-3">Insights</span>
-
-              <h2 className="section-title">Latest Articles & Guides</h2>
-
-              <p className="section-copy mx-auto" style={{ maxWidth: "760px" }}>
-                Practical guides to Sitecore upgrades, troubleshooting and headless launches.
-              </p>
-              <Link href="/blog" className="text-link">Browse all guides</Link>
+            <div className="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+              <div>
+                <span className="eyebrow mb-3">Latest insights</span>
+                <h2 id="home-insights" className="section-title">Solve real engineering challenges</h2>
+                <p className="section-copy mb-0">Original guides with practical examples and verification steps.</p>
+              </div>
+              <Link href="/blog" className="btn btn-brand-outline">Browse all guides →</Link>
             </div>
-
             <div className="row g-4">
-              <div className="col-md-6 col-lg-4">
-                <a
-                  href="/blog/sitecore-xm-cloud-migration-checklist"
-                  className="service-card-light h-100 d-block text-start"
-                >
-                  <Image
-                    src="/images/workspace.jpg"
-                    width={600}
-                    height={420}
-                    alt="Sitecore CMS enterprise platform guide"
-                    sizes={cardImageSizes}
-                    className="card-thumb-light"
-                  />
-
-                  <div className="p-4">
-                    <h3 className="service-title mb-2">
-                      Sitecore XP to XM Cloud Migration Checklist
-                    </h3>
-
-                    <p className="card-copy-dark mb-0">
-                      Assess what to migrate, test a pilot, and protect traffic
-                      and enquiry forms before launch.
-                    </p>
-                  </div>
-                </a>
-              </div>
-
-              <div className="col-md-6 col-lg-4">
-                <a
-                  href="/blog/sitecore-nextjs-published-page-404"
-                  className="service-card-light h-100 d-block text-start"
-                >
-                  <Image
-                    src="/images/devices.jpg"
-                    width={600}
-                    height={420}
-                    alt=""
-                    sizes={cardImageSizes}
-                    className="card-thumb-light"
-                  />
-
-                  <div className="p-4">
-                    <h3 className="service-title mb-2">
-                      Why a Published Sitecore Page Returns 404 in Next.js
-                    </h3>
-
-                    <p className="card-copy-dark mb-0">
-                      Trace the site name, published route, language, and frontend response.
-                    </p>
-                  </div>
-                </a>
-              </div>
-
-              <div className="col-md-6 col-lg-4">
-                <a
-                  href="/blog/headless-cms-seo-checklist"
-                  className="service-card-light h-100 d-block text-start"
-                >
-                  <Image
-                    src="/images/coding.jpg"
-                    width={600}
-                    height={420}
-                    alt="Headless CMS architecture and modern web development"
-                    sizes={cardImageSizes}
-                    className="card-thumb-light"
-                  />
-
-                  <div className="p-4">
-                    <h3 className="service-title mb-2">
-                      Headless CMS SEO Checklist for Next.js
-                    </h3>
-
-                    <p className="card-copy-dark mb-0">
-                      Check the rendered pages, redirects, language URLs, and
-                      sitemap before a headless CMS launch.
-                    </p>
-                  </div>
-                </a>
-              </div>
+              {[
+                { tag: "Sitecore", title: "Experience Edge and Next.js cache revalidation", description: "Trace stale content through publishing, frontend caching and CDN responses.", href: "/blog/sitecore-experience-edge-cache-revalidation" },
+                { tag: "Technical SEO", title: "Next.js SEO audit: rendering and indexing", description: "Find why important pages may not appear in search.", href: "/blog/nextjs-seo-audit-rendering-indexing" },
+                { tag: "AI engineering", title: "RAG chatbot implementation and evaluation", description: "Design a knowledge-backed assistant with reliable customer handoff.", href: "/blog/rag-chatbot-website-implementation" },
+              ].map(item => (
+                <div className="col-md-6 col-lg-4" key={item.href}>
+                  <article className="insight-card h-100">
+                    <span className="insight-tag">{item.tag}</span>
+                    <h3 className="h5 mt-3"><Link className="stretched-link" href={item.href}>{item.title}</Link></h3>
+                    <p className="section-copy">{item.description}</p>
+                    <span className="insight-read">Read guide →</span>
+                  </article>
+                </div>
+              ))}
             </div>
           </div>
         </section>

@@ -33,6 +33,10 @@ export default function AiChatbotDevelopmentPage() {
           {" "}for suggested questions, handoff design, and ways to measure how many enquiries your team can use.
         </p>
       </section>
+      <section className="mt-5">
+        <h2 className="h3 mb-3">Evaluate a knowledge-backed assistant</h2>
+        <p className="section-copy">Read our <Link href="/blog/rag-chatbot-website-implementation">RAG chatbot implementation and evaluation guide</Link> before choosing a model or knowledge architecture.</p>
+      </section>
     </ServicePage>
   );
 }
