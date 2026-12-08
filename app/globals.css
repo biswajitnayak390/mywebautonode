@@ -877,3 +877,33 @@ textarea.form-control {
     --chat-edge: 0.75rem;
   }
 }
+
+
+/* Customer pathways and knowledge hub */
+.engagement-hero { padding-top: clamp(2.5rem, 5vw, 5rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+.engagement-hero .hero-title { font-size: clamp(2.3rem, 4.4vw, 4.35rem); line-height: 1.07; letter-spacing: -.045em; }
+.engagement-proof { display: flex; flex-wrap: wrap; gap: .6rem; }
+.engagement-proof span { display: inline-flex; align-items: center; gap: .5rem; font-size: .84rem; font-weight: 600; color: #334155; }
+.engagement-proof span::before { content: "✓"; color: #166534; font-weight: 800; }
+.engagement-pathways { padding: clamp(2.5rem, 5vw, 4.5rem) 0; border-bottom: 1px solid var(--brand-line); background: #fff; }
+.engagement-path, .insight-card { position: relative; display: flex; flex-direction: column; padding: clamp(1.15rem, 2.3vw, 1.75rem); border: 1px solid #dce5ef; border-radius: 1.1rem; background: #fff; box-shadow: 0 7px 22px rgba(15,23,42,.045); transition: border-color .18s ease, box-shadow .18s ease; }
+.engagement-path:hover, .insight-card:hover, .engagement-path:focus-within, .insight-card:focus-within { border-color: #719cf0; box-shadow: 0 12px 32px rgba(37,99,235,.1); }
+.engagement-path p { color: var(--brand-text); line-height: 1.65; flex: 1; }
+.engagement-path a, .insight-card a { color: #17396f; }
+.engagement-path a:focus-visible, .insight-card a:focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; border-radius: 2px; }
+.path-number { font-variant-numeric: tabular-nums; color: #1d4ed8; background: #eff6ff; border-radius: .65rem; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; font-weight: 750; }
+.insight-tag { align-self: flex-start; color: #1e40af; background: #eff6ff; border-radius: 999px; padding: .35rem .75rem; font-size: .76rem; font-weight: 700; }
+.insight-card h3 { line-height: 1.35; letter-spacing: -.015em; }
+.insight-card p { flex: 1; font-size: .95rem; line-height: 1.65; }
+.insight-read { color: #1d4ed8; font-size: .88rem; font-weight: 700; margin-top: auto; }
+.insights-hero { padding: clamp(2.5rem, 6vw, 5rem) 0; background: linear-gradient(125deg, #f8fafc, #eaf2ff); border-bottom: 1px solid #dce5ef; }
+.insights-hero .section-copy { max-width: 700px; }
+.insights-topic { scroll-margin-top: calc(var(--header-height) + 3rem); }
+@media (max-width: 575px) {
+  .engagement-hero .btn-lg { width: 100%; text-align: center; }
+  .engagement-proof { gap: .55rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .engagement-path, .insight-card { transition: none; }
+}
