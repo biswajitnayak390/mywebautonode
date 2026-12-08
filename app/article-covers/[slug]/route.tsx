@@ -9,11 +9,12 @@ export function generateStaticParams() {
   return Object.keys(articleCovers).map((path) => ({ slug: articleCoverSlug(path) }));
 }
 
-export function GET(
+export async function GET(
   _request: Request,
-  { params }: { params: { slug: string } },
+  { params }: { params: Promise<{ slug: string }> },
 ) {
-  const cover = Object.entries(articleCovers).find(([path]) => articleCoverSlug(path) === params.slug)?.[1];
+  const { slug } = await params;
+  const cover = Object.entries(articleCovers).find(([path]) => articleCoverSlug(path) === slug)?.[1];
   if (!cover) return new Response(null, { status: 404 });
 
   return new ImageResponse(
