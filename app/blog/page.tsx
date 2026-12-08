@@ -9,6 +9,11 @@ export const metadata = sitePageMetadata(
 
 const articles = [
   {
+    href: "/blog/sitecore-mvc-to-nextjs-migration",
+    title: "Sitecore MVC to Next.js Migration: A Component-by-Component Guide",
+    description: "Map controller renderings, Glass.Mapper models, editing and integrations to a headless frontend.",
+  },
+  {
     href: "/blog/sitecore-xp-upgrade-vs-sitecoreai-migration",
     title: "Sitecore XP Upgrade vs. SitecoreAI Migration",
     description: "Compare an XP upgrade, a SitecoreAI pilot, and a phased move. Use a representative page to test the choice.",
