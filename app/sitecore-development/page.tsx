@@ -3,7 +3,7 @@ import ServicePage, { serviceMetadata } from "@/components/ServicePage";
 
 const service = {
   path: "/sitecore-development",
-  title: "Sitecore XP and XM Development Services",
+  title: "Sitecore XP, XM and JSS Development Services",
   description:
     "Get Sitecore XP and XM development support for MVC, SXA, JSS, and Next.js. Diagnose publishing and routing issues, build components, and improve multilingual sites.",
 };
@@ -59,6 +59,7 @@ export default function SitecoreDevelopmentPage() {
       <section>
         <h2 className="h3 mb-3">Sitecore resources</h2>
         <ul className="section-copy ps-3 mb-0">
+          <li><Link href="/blog/sitecore-mvc-to-nextjs-migration">Plan a Sitecore MVC to Next.js component migration</Link></li>
           <li><Link href="/blog/sitecore-nextjs-published-page-404">Diagnose a published Sitecore page returning 404 in Next.js</Link></li>
           <li><Link href="/blog/sitecore-cms-guide">Compare Sitecore XP, XM, and XM Cloud</Link></li>
           <li><Link href="/blog/sitecore-xp-upgrade-vs-sitecoreai-migration">Decide between a Sitecore XP upgrade and a SitecoreAI migration</Link></li>
