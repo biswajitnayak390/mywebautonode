@@ -3,7 +3,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import SimpleChatBot from "@/components/SimpleChatbot";
+import ChatLauncher from "@/components/ChatLauncher";
 import { Analytics } from "@vercel/analytics/next";
 import { ORGANIZATION_ID, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -97,7 +97,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
-        <SimpleChatBot />
+        <ChatLauncher />
         <Analytics />
       </body>
     </html>

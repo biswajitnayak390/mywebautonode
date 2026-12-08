@@ -1,6 +1,7 @@
 "use client";
 
 import { type MouseEvent, useState } from "react";
+import Link from "next/link";
 
 const navItems = [
   { href: "/", label: "Home" },
@@ -29,7 +30,8 @@ export default function Header() {
       <div className="container">
         <nav className="navbar px-0 py-3" aria-label="Main navigation">
           <div className="d-flex align-items-center justify-content-between w-100 gap-3">
-            <a
+            <Link
+              prefetch={false}
               href="/"
               className="navbar-brand brand-mark d-flex align-items-center gap-3 me-0"
               onClick={() => setMenuOpen(false)}
@@ -42,7 +44,7 @@ export default function Header() {
                 <strong>AutonodeAI</strong>
                 <small>AI-Powered Digital Experience Engineering</small>
               </span>
-            </a>
+            </Link>
 
             <button
               className="menu-toggle d-lg-none"
@@ -58,13 +60,14 @@ export default function Header() {
 
             <div className="desktop-nav ms-auto d-none d-lg-flex align-items-center gap-4">
               {navItems.map((item) => (
-                <a
+                <Link
+                  prefetch={false}
                   key={item.href}
                   href={item.href}
                   className="nav-link nav-link-custom px-0"
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
 
               <button
@@ -80,14 +83,15 @@ export default function Header() {
           {menuOpen && (
             <div className="mobile-nav d-lg-none mt-3">
               {navItems.map((item) => (
-                <a
+                <Link
+                  prefetch={false}
                   key={item.href}
                   href={item.href}
                   className="nav-link nav-link-custom px-0 py-2"
                   onClick={() => setMenuOpen(false)}
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
 
               <button
