@@ -56,6 +56,10 @@ export default function HeadlessCmsDevelopmentPage() {
           <Link href="/sitecore-development">Sitecore development services</Link>.
         </p>
       </section>
+      <section className="mt-5">
+        <h2 className="h3 mb-3">Audit the website search engines receive</h2>
+        <p className="section-copy">Our <Link href="/blog/nextjs-seo-audit-rendering-indexing">Next.js SEO audit guide</Link> explains how to check rendering, indexing and canonical URLs.</p>
+      </section>
     </ServicePage>
   );
 }
