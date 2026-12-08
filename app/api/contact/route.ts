@@ -1,6 +1,33 @@
 import nodemailer from "nodemailer";
 
 const unavailableMessage = "Unable to send your request right now.";
+const maxBodyBytes = 64 * 1024;
+
+async function readLimitedBody(request: Request): Promise<unknown> {
+  const declaredLength = Number(request.headers.get("content-length") || 0);
+  if (declaredLength > maxBodyBytes) throw new RangeError("Request too large");
+  if (!request.body) return null;
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let bytes = 0;
+  let text = "";
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      bytes += value.byteLength;
+      if (bytes > maxBodyBytes) {
+        await reader.cancel().catch(() => undefined);
+        throw new RangeError("Request too large");
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+    text += decoder.decode();
+    return JSON.parse(text);
+  } finally {
+    reader.releaseLock();
+  }
+}
 
 export async function POST(request: Request) {
   const contentType = request.headers.get("content-type")?.split(";")[0].trim();
@@ -8,7 +35,20 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, message: "Send a JSON request." }, { status: 415 });
   }
 
-  const body: unknown = await request.json().catch(() => null);
+  // Reject cross-site browser submissions; direct clients still require validation.
+  if (request.headers.get("sec-fetch-site") === "cross-site") {
+    return Response.json({ ok: false, message: "Open the contact form on our website." }, { status: 403 });
+  }
+
+  let body: unknown;
+  try {
+    body = await readLimitedBody(request);
+  } catch (error) {
+    if (error instanceof RangeError) {
+      return Response.json({ ok: false, message: "Your request is too large." }, { status: 413 });
+    }
+    return Response.json({ ok: false, message: "Invalid request." }, { status: 400 });
+  }
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     return Response.json({ ok: false, message: "Invalid request." }, { status: 400 });
   }
@@ -17,6 +57,11 @@ export async function POST(request: Request) {
   function field(key: string) {
     const value = fields[key];
     return typeof value === "string" ? value.trim() : "";
+  }
+
+  // Hidden honeypot: legitimate visitors leave this field empty.
+  if (fields.fax != null && (typeof fields.fax !== "string" || fields.fax.trim() !== "")) {
+    return Response.json({ ok: false, message: "Unable to validate your request." }, { status: 400 });
   }
 
   const name = field("name");
@@ -94,7 +139,7 @@ export async function POST(request: Request) {
       return Response.json({ ok: false, message: unavailableMessage }, { status: 502 });
     }
 
-    return Response.json({ ok: true, message: "Request sent successfully." });
+    return Response.json({ ok: true, message: "Request sent successfully." }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("Contact form SMTP delivery failed.", (error as NodeJS.ErrnoException | null)?.code);
     return Response.json({ ok: false, message: unavailableMessage }, { status: 502 });
