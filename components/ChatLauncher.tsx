@@ -43,7 +43,10 @@ export default function ChatLauncher() {
         aria-haspopup="dialog"
         aria-expanded={false}
         aria-busy={!!request && !failed}
-        onClick={event => open({ origin: event.currentTarget, topic: failed ? request?.topic : undefined })}
+        onClick={event => {
+          if (loading.current) return;
+          open({ origin: event.currentTarget, topic: failed ? request?.topic : undefined });
+        }}
       >
         {failed ? "Retry chat" : request ? "Loading chat…" : "Chat with AutonodeAI"}
       </button>
