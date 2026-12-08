@@ -1,6 +1,9 @@
 export const articleCoverSize = { width: 1200, height: 630 };
 
 export const articleCovers = {
+  "/blog/sitecore-experience-edge-cache-revalidation": { topic: "Sitecore", headline: ["Experience Edge","cache revalidation"], steps: ["Publish","Trace","Refresh"] },
+  "/blog/nextjs-seo-audit-rendering-indexing": { topic: "SEO & performance", headline: ["Next.js SEO audit","rendering and indexing"], steps: ["Inspect","Diagnose","Verify"] },
+  "/blog/rag-chatbot-website-implementation": { topic: "AI & chatbots", headline: ["RAG chatbot","implementation guide"], steps: ["Retrieve","Evaluate","Handoff"] },
   "/blog/sitecore-mvc-to-nextjs-migration": {
     topic: "Sitecore and Next.js",
     headline: ["Sitecore MVC to Next.js", "component migration"],
