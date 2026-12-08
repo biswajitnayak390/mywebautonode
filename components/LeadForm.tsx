@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useId, useRef, useState } from "react";
+import { track } from "@vercel/analytics";
 
 export type LeadFormSource =
   | "contact"
@@ -17,8 +18,14 @@ export default function LeadForm({ source }: LeadFormProps) {
   const isWebsiteReview = source === "chatbot-website-review";
   const compact = source.startsWith("chatbot-");
   const submitting = useRef(false);
+  const started = useRef(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
+
+  function record(event: "lead_form_started" | "lead_form_submitted") {
+    // Conversion analytics must never interrupt enquiry delivery or include PII.
+    try { track(event, { source }); } catch { /* analytics is optional */ }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,6 +40,7 @@ export default function LeadForm({ source }: LeadFormProps) {
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
+        signal: AbortSignal.timeout(40_000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...fields,
@@ -45,10 +53,11 @@ export default function LeadForm({ source }: LeadFormProps) {
 
       if (response.ok && result?.ok === true) {
         setStatus("sent");
+        record("lead_form_submitted");
         return;
       }
 
-      if (response.status === 400 && typeof result?.message === "string") {
+      if ([400, 413, 429, 502, 503].includes(response.status) && typeof result?.message === "string") {
         setError(result.message);
         setStatus("idle");
         return;
@@ -78,8 +87,13 @@ export default function LeadForm({ source }: LeadFormProps) {
   }
 
   return (
-    <form method="post" onSubmit={handleSubmit}>
-      <fieldset className={compact ? "row g-2" : "row g-3"} disabled={status === "sending"}>
+    <form method="post" onSubmit={handleSubmit} onFocus={() => {
+      if (!started.current) {
+        started.current = true;
+        record("lead_form_started");
+      }
+    }} aria-busy={status === "sending"}>
+      <fieldset className="row g-3" disabled={status === "sending"}>
         <div className="col-sm-6">
           <label className="form-label" htmlFor={`${id}-name`}>Name</label>
           <input
@@ -102,6 +116,10 @@ export default function LeadForm({ source }: LeadFormProps) {
             maxLength={254}
             required
           />
+        </div>
+        <div className="col-12">
+          <label className="form-label" htmlFor={`${id}-company`}>Company (optional)</label>
+          <input className="form-control" id={`${id}-company`} name="company" autoComplete="organization" maxLength={150} />
         </div>
         <div className="col-12">
           <label className="form-label" htmlFor={`${id}-message`}>
@@ -129,6 +147,10 @@ export default function LeadForm({ source }: LeadFormProps) {
             placeholder="example.com"
           />
         </div>
+        <div hidden aria-hidden="true">
+          <label htmlFor={`${id}-fax`}>Leave this field empty</label>
+          <input id={`${id}-fax`} name="fax" tabIndex={-1} autoComplete="off" />
+        </div>
         <div className="col-12">
           {error && <p className="alert alert-danger" role="alert">{error}</p>}
           <button className="btn btn-brand-primary" type="submit">
@@ -137,7 +159,7 @@ export default function LeadForm({ source }: LeadFormProps) {
         </div>
       </fieldset>
       <p className="small text-muted mt-3 mb-0">
-        We use your contact details to follow up on this request.
+        We use your contact details to follow up on this request. Please do not include passwords or other confidential information.
       </p>
     </form>
   );

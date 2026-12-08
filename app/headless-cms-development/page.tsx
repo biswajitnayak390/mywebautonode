@@ -25,7 +25,9 @@ export default function HeadlessCmsDevelopmentPage() {
           the existing CMS can support the new frontend. If you’re evaluating
           Contentful or Strapi, compare who would operate the platform, how
           permissions work, and whether editors can preview the content they
-          publish.
+          publish. See the{" "}
+          <Link href="/technologies">CMS platforms and frontend technologies we work with</Link>
+          {" "}if you’re comparing options.
         </p>
       </section>
       <section className="mb-5">
@@ -46,9 +48,10 @@ export default function HeadlessCmsDevelopmentPage() {
           before you move the rest of the site.
         </p>
         <p className="section-copy mb-0">
-          Use the{" "}
+          Use the URL test matrix in the{" "}
           <Link href="/blog/headless-cms-seo-checklist">Next.js headless CMS SEO checklist</Link>
-          {" "}for launch acceptance criteria. For an existing Sitecore
+          {" "}to agree which redirects, language pairs, and published pages to
+          verify before launch. For an existing Sitecore
           installation, see our{" "}
           <Link href="/sitecore-development">Sitecore development services</Link>.
         </p>

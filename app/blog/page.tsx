@@ -4,10 +4,25 @@ import Link from "next/link";
 export const metadata = sitePageMetadata(
   "/blog",
   "Sitecore and Headless CMS Guides",
-  "Practical guides to moving Sitecore sites to XM Cloud, troubleshooting Next.js 404s, and launching headless CMS websites.",
+  "Compare Sitecore XP upgrades and SitecoreAI migrations, troubleshoot Next.js 404s, and test headless CMS websites before launch.",
 );
 
 const articles = [
+  {
+    href: "/blog/sitecore-mvc-to-nextjs-migration",
+    title: "Sitecore MVC to Next.js Migration: A Component-by-Component Guide",
+    description: "Map controller renderings, Glass.Mapper models, editing and integrations to a headless frontend.",
+  },
+  {
+    href: "/blog/sitecore-xp-upgrade-vs-sitecoreai-migration",
+    title: "Sitecore XP Upgrade vs. SitecoreAI Migration",
+    description: "Compare an XP upgrade, a SitecoreAI pilot, and a phased move. Use a representative page to test the choice.",
+  },
+  {
+    href: "/blog/sitecore-xm-cloud-migration-estimate",
+    title: "How to Estimate a Sitecore XP to XM Cloud Migration",
+    description: "Use a pilot, reusable components, and integration checks to build a migration estimate.",
+  },
   {
     href: "/blog/sitecore-nextjs-published-page-404",
     title: "Why a Published Sitecore Page Returns 404 in Next.js",
@@ -21,7 +36,7 @@ const articles = [
   {
     href: "/blog/headless-cms-seo-checklist",
     title: "Headless CMS SEO Checklist for Next.js",
-    description: "Verify what search engines receive across templates, languages, and campaign URLs.",
+    description: "Use a worked URL map to check redirects, canonicals, multilingual pages, and publishing before launch.",
   },
   {
     href: "/blog/sitecore-cms-guide",
