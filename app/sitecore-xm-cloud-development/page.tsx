@@ -3,9 +3,9 @@ import ServicePage, { serviceMetadata } from "@/components/ServicePage";
 
 const service = {
   path: "/sitecore-xm-cloud-development",
-  title: "SitecoreAI Migration Services (XM Cloud)",
+  title: "SitecoreAI (XM Cloud) Migration Consulting",
   description:
-    "Migrate from Sitecore XP or XM to SitecoreAI (XM Cloud). Scope components and integrations, validate a Next.js publishing pilot, and plan redirects and cutover.",
+    "Plan your Sitecore XP or XM migration to SitecoreAI (XM Cloud) with independent consulting, a Next.js publishing pilot, and a cutover plan.",
 };
 
 export const metadata = serviceMetadata(service);
@@ -58,6 +58,24 @@ export default function SitecoreMigrationService() {
           <Link href="/sitecore-development">changes to your existing Sitecore XP or XM site</Link>
           {" "}while you work through the migration.
         </p>
+      </section>
+      <section className="mb-5">
+        <h2 className="h3 mb-3">Independent Sitecore migration consulting</h2>
+        <p className="section-copy">
+          Need a second opinion before selecting an implementation path? Start
+          with a readiness review of your existing Sitecore estate. A scoped
+          engagement can help identify the renderings to rebuild, integrations
+          to investigate, and acceptance criteria for a publishing pilot.
+          AutonodeAI is an independent engineering practice, not Sitecore's own
+          professional services team.
+        </p>
+        <p className="section-copy">
+          If your current site uses MVC, read our{" "}
+          <Link href="/blog/sitecore-mvc-to-nextjs-migration">Sitecore MVC to Next.js component migration guide</Link>{" "}
+          to compare rendering and editing requirements before estimating the
+          frontend work.
+        </p>
+        <Link href="/sitecore-migration-review" className="btn btn-brand-primary">Request a free migration readiness review</Link>
       </section>
       <section>
         <h2 className="h3 mb-3">Migration questions</h2>
