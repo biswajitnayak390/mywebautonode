@@ -5,7 +5,7 @@ import { cardImageSizes, halfContainerImageSizes } from "@/lib/image-sizes";
 
 export const metadata = sitePageMetadata(
   "/",
-  "Sitecore XM Cloud Migration and Headless CMS | AutonodeAI",
+  "Sitecore XM Cloud Migration and Headless CMS",
   "AutonodeAI helps teams migrate Sitecore XP or XM to XM Cloud, build headless Next.js sites, and improve publishing and launch SEO. Request a free migration review.",
 );
 
