@@ -1,6 +1,11 @@
 export const articleCoverSize = { width: 1200, height: 630 };
 
 export const articleCovers = {
+  "/blog/sitecore-mvc-to-nextjs-migration": {
+    topic: "Sitecore and Next.js",
+    headline: ["Sitecore MVC to Next.js", "component migration"],
+    steps: ["Map", "Rebuild", "Publish"],
+  },
   "/blog/sitecore-xp-upgrade-vs-sitecoreai-migration": {
     topic: "Sitecore migration",
     headline: ["Sitecore XP upgrade", "or SitecoreAI migration?"],
