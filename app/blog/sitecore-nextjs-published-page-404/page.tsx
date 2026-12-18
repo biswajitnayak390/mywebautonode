@@ -3,10 +3,11 @@ import BlogArticle, { articleMetadata } from "@/components/BlogArticle";
 
 const article = {
   path: "/blog/sitecore-nextjs-published-page-404",
-  title: "Why a Published Sitecore Page Returns 404 in Next.js",
+  title: "Diagnose a Sitecore Next.js 404 After Publishing",
   description:
-    "Diagnose a Sitecore JSS 404 by checking the resolved site name, published route, language version, Experience Edge response, and Next.js caching.",
+    "Diagnose a Sitecore Next.js 404 after publishing. Compare Layout Service or Experience Edge route data with the public page for the same site, path and language.",
   published: "2026-11-15",
+  updated: "2026-12-19",
 };
 
 export const metadata = articleMetadata(article);
@@ -42,6 +43,32 @@ export default function SitecoreNextjs404Guide() {
         Check the route field inside the response even when the endpoint
         returns HTTP 200.
       </p>
+      <h3 className="h5 mt-4">Worked example with the REST Layout Service</h3>
+      <p>
+        Suppose <code>/en/products</code> returns 404. For this example, the
+        frontend resolves <code>sample-site</code> and passes <code>/products</code>
+        {" "}as the item path and <code>en</code> as the language. Run this
+        request from a trusted terminal using your delivery host and a test API
+        key. Replace the sample values with the values your frontend sends.
+      </p>
+      <pre className="p-3 border rounded overflow-auto bg-body-tertiary">
+        <code>{String.raw`curl --silent --show-error --include --get \
+  "$SITECORE_DELIVERY_URL/sitecore/api/layout/render/jss" \
+  --data-urlencode "item=/products" \
+  --data-urlencode "sc_site=sample-site" \
+  --data-urlencode "sc_lang=en" \
+  --data-urlencode "sc_apikey=$SITECORE_API_KEY" \
+  --data-urlencode "tracking=false"`}</code>
+      </pre>
+      <p>
+        Record the HTTP status and the value of <code>sitecore.route</code> in
+        the JSON. If the authoring request returns a route and the published
+        request returns <code>null</code>, inspect the published English
+        version and the Sitecore site definition that resolves the item path.
+        If both return a route, compare the public Next.js environment, locale
+        rewrite and route generation with the direct request. Redact the API
+        key before sharing request URLs or logs.
+      </p>
       <div className="table-responsive my-4">
         <table className="table table-bordered align-middle mb-0">
           <caption className="visually-hidden">Where to look when Sitecore returns different route results</caption>
@@ -64,6 +91,11 @@ export default function SitecoreNextjs404Guide() {
         publish is part of the fix, verify that the published change appears on
         the site after its configured revalidation interval.
       </p>
+      <p>
+        If the page returns HTTP 200 and shows outdated content, follow the{" "}
+        <Link href="/blog/sitecore-experience-edge-cache-revalidation">Experience Edge and Next.js cache revalidation guide</Link>
+        {" "}to find where the outdated response is being served.
+      </p>
 
       <div className="cta-banner mt-4">
         <h2 className="h4">Need help with a Sitecore publishing issue?</h2>
@@ -71,7 +103,9 @@ export default function SitecoreNextjs404Guide() {
         <Link href="/sitecore-development" className="btn btn-brand-primary">Explore Sitecore development support</Link>
       </div>
       <p className="small mt-4 mb-0">
-        Sitecore documentation covers{" "}
+        Sitecore documentation covers the{" "}
+        <a href="https://doc.sitecore.com/xp/en/developers/hd/20/sitecore-headless-development/layout-service.html">REST Layout Service</a>
+        {", "}
         <a href="https://doc.sitecore.com/xp/en/developers/hd/22/sitecore-headless-development/troubleshooting-the-next-js-multisite-add-on.html">JSS multisite troubleshooting</a>
         {" "}and{" "}
         <a href="https://doc.sitecore.com/sai/en/developers/sitecoreai/experience-edge.html">Experience Edge publishing and delivery</a>.
