@@ -41,7 +41,11 @@ try {
       check(response.status === 200, canonicalUrl.pathname + " returns HTTP 200");
       const links = body.match(/<link\b[^>]*>/gi) || [];
       const canonical = links.find(tag => attr(tag, "rel").toLowerCase() === "canonical");
-      check(!!canonical && attr(canonical, "href") === url, canonicalUrl.pathname + " canonical matches sitemap");
+      const canonicalHref = canonical ? attr(canonical, "href") : "";
+      check(
+        URL.canParse(canonicalHref) && new URL(canonicalHref).href === canonicalUrl.href,
+        canonicalUrl.pathname + " canonical matches sitemap",
+      );
       const meta = body.match(/<meta\b[^>]*>/gi) || [];
       const robotValues = meta.filter(tag => /^(robots|googlebot)$/i.test(attr(tag, "name"))).map(tag => attr(tag, "content"));
       robotValues.push(response.headers.get("x-robots-tag") || "");

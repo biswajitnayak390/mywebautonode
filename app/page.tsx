@@ -5,8 +5,8 @@ import { cardImageSizes, halfContainerImageSizes } from "@/lib/image-sizes";
 
 export const metadata = sitePageMetadata(
   "/",
-  "Sitecore Migration, Headless CMS and AI Consulting",
-  "Independent Sitecore XM Cloud migration, Next.js and AI consulting. Improve publishing, website SEO and customer engagement with a practical engineering plan.",
+  "Sitecore XM Cloud Migration and Next.js Consulting",
+  "Independent Sitecore XP, XM Cloud and Next.js consulting for migration planning, publishing fixes, headless websites and technical SEO.",
 );
 
 const websiteSchema = {
@@ -36,11 +36,11 @@ export default function Home() {
                 </span>
 
                 <h1 className="hero-title">
-                  Modernize your website with Sitecore, Next.js and AI
+                  Sitecore migration and Next.js consulting
                 </h1>
 
                 <p className="hero-text mb-4">
-                  Plan a Sitecore migration, improve your current CMS, or build a faster headless website. Start with a focused review of your business goals and technical risks.
+                  Plan a move from Sitecore XP to XM Cloud, fix publishing and routing issues, or build a headless website with Next.js. Start with a review of your current site and the changes you need.
                 </p>
 
                 <div className="d-flex flex-wrap gap-3">
@@ -301,15 +301,13 @@ export default function Home() {
           <div className="container">
             <div className="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
               <div>
-                <span className="eyebrow mb-3">Latest insights</span>
-                <h2 id="home-insights" className="section-title">Solve real engineering challenges</h2>
-                <p className="section-copy mb-0">Original guides with practical examples and verification steps.</p>
+                <h2 id="home-insights" className="section-title">Sitecore, Next.js and AI guides</h2>
               </div>
               <Link href="/blog" className="btn btn-brand-outline">Browse all guides →</Link>
             </div>
             <div className="row g-4">
               {[
-                { tag: "Sitecore", title: "Experience Edge and Next.js cache revalidation", description: "Trace stale content through publishing, frontend caching and CDN responses.", href: "/blog/sitecore-experience-edge-cache-revalidation" },
+                { tag: "Sitecore", title: "Diagnose a Sitecore Next.js 404 after publishing", description: "Run a Layout Service request and trace the missing route from Sitecore to Next.js.", href: "/blog/sitecore-nextjs-published-page-404" },
                 { tag: "Technical SEO", title: "Next.js SEO audit: rendering and indexing", description: "Find why important pages may not appear in search.", href: "/blog/nextjs-seo-audit-rendering-indexing" },
                 { tag: "AI engineering", title: "RAG chatbot implementation and evaluation", description: "Design a knowledge-backed assistant with reliable customer handoff.", href: "/blog/rag-chatbot-website-implementation" },
               ].map(item => (

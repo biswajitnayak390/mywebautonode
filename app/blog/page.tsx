@@ -9,7 +9,7 @@ export const metadata = sitePageMetadata(
 
 const articles = [
   { href: "/blog/sitecore-experience-edge-cache-revalidation", title: "Sitecore Experience Edge and Next.js Cache Revalidation", description: "Trace stale published content through Experience Edge, frontend caches and CDN responses.", category: "Sitecore" },
-  { href: "/blog/nextjs-seo-audit-rendering-indexing", title: "Next.js SEO Audit: Diagnose Rendering and Indexing Problems", description: "Find indexing problems using HTML responses, status codes, canonical tags and Search Console.", category: "SEO & performance" },
+  { href: "/blog/nextjs-seo-audit-rendering-indexing", title: "Next.js SEO Audit: Diagnose Rendering and Indexing Problems", description: "Check rendered HTML and use Search Console to diagnose indexing, low impressions and low click-through rates.", category: "SEO & performance" },
   { href: "/blog/rag-chatbot-website-implementation", title: "RAG Chatbot for Business Websites: Implementation and Evaluation", description: "Build an approved knowledge base, verify answers and create a reliable customer handoff.", category: "AI & chatbots" },
   {
     href: "/blog/sitecore-mvc-to-nextjs-migration",
@@ -32,8 +32,8 @@ const articles = [
   {
     href: "/blog/sitecore-nextjs-published-page-404",
     category: "Sitecore",
-    title: "Why a Published Sitecore Page Returns 404 in Next.js",
-    description: "Find the cause by tracing the site name, language, published route, and frontend response.",
+    title: "Diagnose a Sitecore Next.js 404 After Publishing",
+    description: "Use a worked Layout Service request to trace the published route, language and Next.js response.",
   },
   {
     href: "/blog/sitecore-xm-cloud-migration-checklist",
